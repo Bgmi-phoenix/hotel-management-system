@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run Hotel Management System",
+      "request": "launch",
+      "mainClass": "hotel.management.system.Login",
+      "classPaths": [
+        "C:/Users/rahul/AppData/Roaming/Code/User/workspaceStorage/1c78177fdd79de95f4893ed65fbf9b3d/redhat.java/jdt_ws/HotelManagemetSysytem_eb7473d4/bin",
+        "D:/HotelManagemetSysytem/Hotel-Management-System-master/Hotel Management System/lib/mysql-connector-java-8.0.28.jar",
+        "D:/HotelManagemetSysytem/Hotel-Management-System-master/Hotel Management System/lib/rs2xml.jar"
+      ]
+    }
+  ]
+}

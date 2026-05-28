@@ -5,14 +5,10 @@
  */
 package hotel.management.system;
 
-import java.awt.BorderLayout;
 import java.awt.*;
 
-import javax.swing.JFrame;
-import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-import javax.swing.JTable;
 import java.sql.*;	
 import javax.swing.*;
 import java.awt.event.ActionListener;
@@ -67,9 +63,26 @@ public class ManagerInfo extends JFrame {
 			public void actionPerformed(ActionEvent e) {
 				try{
                                     conn c = new conn();
-				String displayCustomersql = "select * from Employee where job = 'Manager'";
+				String displayCustomersql = "select * from employee where job = 'Manager'";
 				ResultSet rs = c.s.executeQuery(displayCustomersql);
-				table.setModel(DbUtils.resultSetToTableModel(rs));
+				ResultSetMetaData rsmd = rs.getMetaData();
+int columns = rsmd.getColumnCount();
+
+javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
+
+for (int i = 1; i <= columns; i++) {
+    model.addColumn(rsmd.getColumnName(i));
+}
+
+while (rs.next()) {
+    Object[] row = new Object[columns];
+    for (int i = 1; i <= columns; i++) {
+        row[i - 1] = rs.getObject(i);
+    }
+    model.addRow(row);
+}
+
+table.setModel(model);
 			}
 				catch(Exception e1){
 					e1.printStackTrace();

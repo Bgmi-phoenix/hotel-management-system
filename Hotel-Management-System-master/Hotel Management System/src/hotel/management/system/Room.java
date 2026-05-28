@@ -5,14 +5,10 @@
  */
 package hotel.management.system;
 
-import java.awt.BorderLayout;
 import java.awt.*;
 
-import javax.swing.JFrame;
-import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-import javax.swing.JTable;
 import java.sql.*;	
 import javax.swing.*;
 import java.awt.event.ActionListener;
@@ -54,7 +50,7 @@ public class Room extends JFrame {
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
                 
-                ImageIcon i1  = new ImageIcon(ClassLoader.getSystemResource("hotel/management/system/icons/eight.jpg"));
+                ImageIcon i1  = new ImageIcon("src/hotel/management/system/icons/eight.jpg");
                 Image i3 = i1.getImage().getScaledInstance(600, 600,Image.SCALE_DEFAULT);
                 ImageIcon i2 = new ImageIcon(i3);
                 JLabel l1 = new JLabel(i2);
@@ -71,10 +67,27 @@ public class Room extends JFrame {
 			public void actionPerformed(ActionEvent e) {
 				try{
                                     conn c = new conn();
-					String displayCustomersql = "select * from Room";
+					String displayCustomersql = "select * from room";
 					//PreparedStatement pst = conn.prepareStatement(displayCustomersql);
 					ResultSet rs = c.s.executeQuery(displayCustomersql);
-					table.setModel(DbUtils.resultSetToTableModel(rs));
+					ResultSetMetaData rsmd = rs.getMetaData();
+int columns = rsmd.getColumnCount();
+
+javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
+
+for (int i = 1; i <= columns; i++) {
+    model.addColumn(rsmd.getColumnName(i));
+}
+
+while (rs.next()) {
+    Object[] row = new Object[columns];
+    for (int i = 1; i <= columns; i++) {
+        row[i - 1] = rs.getObject(i);
+    }
+    model.addRow(row);
+}
+
+table.setModel(model);
 					
 					
 				}

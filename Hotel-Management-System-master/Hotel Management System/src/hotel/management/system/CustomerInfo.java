@@ -7,14 +7,10 @@ package hotel.management.system;
 
 import java.awt.*;
 
-import javax.swing.JFrame;
-import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
 import java.sql.*;	
 import javax.swing.*;
-import javax.swing.JTable;
-import javax.swing.JButton;
 import javax.swing.table.DefaultTableModel;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
@@ -81,27 +77,29 @@ public class CustomerInfo extends JFrame {
 			public void actionPerformed(ActionEvent arg0) {
 			try {
 				conn c = new conn();
-				String displayCustomersql = "select * from Customer";
+				String displayCustomersql = "select * from customer";
 				ResultSet rs = c.s.executeQuery(displayCustomersql);
 
 				ResultSetMetaData rsmd = rs.getMetaData();
-				int columnCount = rsmd.getColumnCount();
+int columns = rsmd.getColumnCount();
 
-				Vector<String> columnNames = new Vector<>();
-				for (int i = 1; i <= columnCount; i++) {
-					columnNames.add(rsmd.getColumnName(i));
-				}
+javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
 
-				Vector<Vector<Object>> data = new Vector<>();
-				while (rs.next()) {
-					Vector<Object> row = new Vector<>();
-					for (int i = 1; i <= columnCount; i++) {
-						row.add(rs.getObject(i));
-					}
-					data.add(row);
-				}
+for (int i = 1; i <= columns; i++) {
+    model.addColumn(rsmd.getColumnName(i));
+}
 
-				table.setModel(new DefaultTableModel());
+while (rs.next()) {
+    Object[] row = new Object[columns];
+    for (int i = 1; i <= columns; i++) {
+        row[i - 1] = rs.getObject(i);
+    }
+    model.addRow(row);
+}
+
+table.setModel(model);
+
+				
 			} catch (Exception e) {
 				e.printStackTrace();
 			}

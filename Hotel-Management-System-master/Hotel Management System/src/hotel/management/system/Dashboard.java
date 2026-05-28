@@ -24,16 +24,17 @@ public class Dashboard extends JFrame{
         setLayout(null); 
 
         
-        ImageIcon i1 = new ImageIcon(ClassLoader.getSystemResource("hotel/management/system/icons/third.jpg"));
-        Image i2 = i1.getImage().getScaledInstance(1950, 1000,Image.SCALE_DEFAULT);
+        ImageIcon i1 = new ImageIcon("src/hotel/management/system/icons/third.jpg");
+        Image i2 = i1.getImage().getScaledInstance(1950, 1000,Image.SCALE_SMOOTH);
         ImageIcon i3 = new ImageIcon(i2); 
 	JLabel NewLabel = new JLabel(i3);
 	NewLabel.setBounds(0, 0, 1950, 1000); 
         add(NewLabel);
         
-        JLabel AirlineManagementSystem = new JLabel("THE TAJ GROUP WELCOMES YOU");
+        JLabel AirlineManagementSystem = new JLabel("YOUR COMFORT, OUR PRIORITY");
 	AirlineManagementSystem.setForeground(Color.WHITE);
-        AirlineManagementSystem.setFont(new Font("Tahoma", Font.PLAIN, 46));
+        AirlineManagementSystem.setFont(new Font("Verdana", Font.BOLD, 48));
+        AirlineManagementSystem.setForeground(new Color(255, 215, 0));
 	AirlineManagementSystem.setBounds(600, 60, 1000, 85);
 	NewLabel.add(AirlineManagementSystem);
 		

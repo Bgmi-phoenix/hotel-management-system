@@ -5,14 +5,10 @@
  */
 package hotel.management.system;
 
-import java.awt.BorderLayout;
 import java.awt.*;
 
-import javax.swing.JFrame;
-import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-import javax.swing.JTable;
 import java.sql.*;	
 import javax.swing.*;
 import java.awt.event.ActionListener;
@@ -68,9 +64,26 @@ public class Department extends JFrame {
 				try{
 									conn c = new conn();
 									
-					String displayCustomersql = "select * from Department";
+					String displayCustomersql = "select * from department";
 					ResultSet rs = c.s.executeQuery(displayCustomersql);
-					table.setModel(new DbUtils().resultSetToTableModel(rs));
+					ResultSetMetaData rsmd = rs.getMetaData();
+int columns = rsmd.getColumnCount();
+
+javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
+
+for (int i = 1; i <= columns; i++) {
+    model.addColumn(rsmd.getColumnName(i));
+}
+
+while (rs.next()) {
+    Object[] row = new Object[columns];
+    for (int i = 1; i <= columns; i++) {
+        row[i - 1] = rs.getObject(i);
+    }
+    model.addRow(row);
+}
+
+table.setModel(model);
 					
 					
 				}

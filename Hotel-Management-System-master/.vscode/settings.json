@@ -1,7 +1,5 @@
 {
-    "java.project.referencedLibraries": [
-        "lib/**/*.jar",
-        "d:\\HotelManagemetSysytem\\Sql Files\\mysql-connector-java-8.0.28.jar",
-        "d:\\HotelManagemetSysytem\\Sql Files\\rs2xml.jar"
-    ]
+  "java.project.referencedLibraries": [
+    "Hotel Management System/lib/**/*.jar"
+  ]
 }

@@ -6,16 +6,11 @@
 package hotel.management.system;
 
 import java.awt.*;
-import java.awt.EventQueue;
-
-
 import java.sql.*;	
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
-import java.awt.Font;
 import java.awt.event.*;
-import java.awt.event.ActionEvent;
 
 public class CheckOut extends JFrame{
 	Connection conn = null;
@@ -56,7 +51,7 @@ public class CheckOut extends JFrame{
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
                 
-                ImageIcon i1  = new ImageIcon(ClassLoader.getSystemResource("hotel/management/system/icons/sixth.jpg"));
+                ImageIcon i1  = new ImageIcon("src/hotel/management/system/icons/sixth.jpg");
                 Image i3 = i1.getImage().getScaledInstance(400, 225,Image.SCALE_DEFAULT);
                 ImageIcon i2 = new ImageIcon(i3);
                 JLabel l1 = new JLabel(i2);
@@ -83,7 +78,7 @@ public class CheckOut extends JFrame{
                 c1.setBounds(130, 82, 150, 20);
 		contentPane.add(c1);
                 
-                ImageIcon i4 = new ImageIcon(ClassLoader.getSystemResource("hotel/management/system/icons/tick.png"));
+                ImageIcon i4 = new ImageIcon("src/hotel/management/system/icons/tick.png");
                 Image i5 = i4.getImage().getScaledInstance(20, 20,Image.SCALE_DEFAULT);
                 ImageIcon i6 = new ImageIcon(i5);
                 JButton l2 = new JButton(i6);
@@ -98,11 +93,11 @@ public class CheckOut extends JFrame{
                             
                             conn c = new conn();
                             String number = c1.getSelectedItem();
-                            ResultSet rs = c.s.executeQuery("select * from customer where number = "+number);
+                            ResultSet rs = c.s.executeQuery("select * from customer where number = '"+number+"'");
                             
                             if(rs.next()){
                                 System.out.println("clicked");
-                                t1.setText(rs.getString("room_number"));    
+                                t1.setText(rs.getString("room"));    
                             }
                         }catch(Exception e){ }
                     }
@@ -128,8 +123,8 @@ public class CheckOut extends JFrame{
 			public void actionPerformed(ActionEvent e) {
                                 String id = c1.getSelectedItem();
                                 String s1 = t1.getText();
-				String deleteSQL = "Delete from customer where number = "+id;
-                                String q2 = "update room set availability = 'Available' where room_number = "+s1;
+				String deleteSQL = "Delete from customer where number = '"+id+"'";
+                                String q2 = "update room set availability = 'Available' where roomnumber = '"+s1+"'";
                                 
                                 
 				conn c = new conn();

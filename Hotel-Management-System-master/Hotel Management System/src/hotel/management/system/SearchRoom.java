@@ -5,16 +5,12 @@
  */
 package hotel.management.system;
 
-import java.awt.BorderLayout;
 import java.awt.*;
 
 import java.sql.*;
 import javax.swing.*;
-import javax.swing.JFrame;
-import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-import java.awt.Font;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
@@ -99,28 +95,48 @@ public class SearchRoom extends JFrame {
 		
 		JButton btnSearch = new JButton("Search");
 		btnSearch.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				String SQL = "select * from Room where bed_type = '"+c1.getSelectedItem()+"'";
-				String SQL2 = "select * from Room where availability = 'Available' AND bed_type = '"+c1.getSelectedItem()+"'";
-			try{			
-                                conn c = new conn();
-				rs = c.s.executeQuery(SQL);
-				table.setModel(DbUtils.resultSetToTableModel(rs));
-				
-				if(checkRoom.isSelected())
-				{	
-					rs = c.s.executeQuery(SQL2);
-					table.setModel(DbUtils.resultSetToTableModel(rs));
-				}
-				
-				
-			}catch (SQLException ss)
-			{
-				ss.printStackTrace();
-			}
-			
-			}
-		});
+    public void actionPerformed(ActionEvent e) {
+
+        String SQL = "select * from room where bed_type = '"+c1.getSelectedItem()+"'";
+        String SQL2 = "select * from room where availability = 'Available' AND bed_type = '"+c1.getSelectedItem()+"'";
+
+        try {
+            conn c = new conn();
+
+            if(checkRoom.isSelected()) {
+                rs = c.s.executeQuery(SQL2);
+            } else {
+                rs = c.s.executeQuery(SQL);
+            }
+
+            ResultSetMetaData rsmd = rs.getMetaData();
+            int columns = rsmd.getColumnCount();
+
+            javax.swing.table.DefaultTableModel model =
+                    new javax.swing.table.DefaultTableModel();
+
+            for (int i = 1; i <= columns; i++) {
+                model.addColumn(rsmd.getColumnName(i));
+            }
+
+            while (rs.next()) {
+                Object[] row = new Object[columns];
+
+                for (int i = 1; i <= columns; i++) {
+                    row[i - 1] = rs.getObject(i);
+                }
+
+                model.addRow(row);
+            }
+
+            table.setModel(model);
+
+        } catch (SQLException ss) {
+            ss.printStackTrace();
+            JOptionPane.showMessageDialog(null, ss.getMessage());
+        }
+    }
+});
 		btnSearch.setBounds(200, 400, 120, 30);
                 btnSearch.setBackground(Color.BLACK);
                 btnSearch.setForeground(Color.WHITE);

@@ -7,14 +7,12 @@ package hotel.management.system;
 
 
 
-import java.awt.BorderLayout;
 import java.awt.*;
 
 import java.sql.*;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
-import java.awt.Font;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
@@ -74,9 +72,15 @@ public class PickUp extends JFrame {
                     conn c = new conn();
                     ResultSet rs = c.s.executeQuery("select * from driver");
                     while(rs.next()){
-                        c1.add(rs.getString("brand"));    
+                        String brand = rs.getString("branch");
+if (brand != null && !brand.trim().isEmpty()) {
+    c1.add(brand);
+}    
                     }
-                }catch(Exception e){ }
+                }catch(Exception e){
+    e.printStackTrace();
+    JOptionPane.showMessageDialog(null, e.getMessage());
+}
                 c1.setBounds(123, 94, 150, 25);
 		contentPane.add(c1);
 
@@ -89,12 +93,29 @@ public class PickUp extends JFrame {
 		JButton btnRegister = new JButton("Display");
 		btnRegister.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				String SQL = "select * from driver where brand = '"+c1.getSelectedItem()+"'";
+				String SQL = "select * from driver where branch = '"+c1.getSelectedItem()+"'";
 				try{
 				
 					conn c = new conn();
 					rs = c.s.executeQuery(SQL);
-					table.setModel(DbUtils.resultSetToTableModel(rs));
+					ResultSetMetaData rsmd = rs.getMetaData();
+int columns = rsmd.getColumnCount();
+
+javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
+
+for (int i = 1; i <= columns; i++) {
+    model.addColumn(rsmd.getColumnName(i));
+}
+
+while (rs.next()) {
+    Object[] row = new Object[columns];
+    for (int i = 1; i <= columns; i++) {
+        row[i - 1] = rs.getObject(i);
+    }
+    model.addRow(row);
+}
+
+table.setModel(model);
 					
 					
 					

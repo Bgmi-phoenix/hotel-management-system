@@ -5,14 +5,10 @@
  */
 package hotel.management.system;
 
-import java.awt.BorderLayout;
 import java.awt.*;
-import java.awt.EventQueue;
 
 import javax.swing.border.EmptyBorder;
 
-import java.awt.Font;
-import java.awt.Image;
 import java.sql.*;	
 import javax.swing.*;
 import java.awt.event.ActionListener;
@@ -48,7 +44,7 @@ public class NewCustomer extends JFrame {
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
                 
-                ImageIcon i1  = new ImageIcon(ClassLoader.getSystemResource("hotel/management/system/icons/fifth.png"));
+                ImageIcon i1  = new ImageIcon("src/hotel/management/system/icons/fifth.png");
                 Image i3 = i1.getImage().getScaledInstance(300, 400,Image.SCALE_DEFAULT);
                 ImageIcon i2 = new ImageIcon(i3);
                 JLabel l1 = new JLabel(i2);
@@ -112,13 +108,15 @@ public class NewCustomer extends JFrame {
 		contentPane.add(lblReserveRoomNumber);
                 
                 c1 = new Choice();
-                try{
-                    conn c = new conn();
-                    ResultSet rs = c.s.executeQuery("select * from room");
-                    while(rs.next()){
-                        c1.add(rs.getString("room_number"));    
-                    }
-                }catch(Exception e){ }
+try{
+    conn c = new conn();
+    ResultSet rs = c.s.executeQuery("select roomnumber from room where availability = 'Available'");
+    while(rs.next()){
+        c1.add(rs.getString("roomnumber"));    
+    }
+}catch(Exception e){ 
+    e.printStackTrace();
+}
                 c1.setBounds(271, 274, 150, 20);
 		contentPane.add(c1);
 		
@@ -144,6 +142,9 @@ public class NewCustomer extends JFrame {
 		t5.setBounds(271, 316, 150, 20);
 		contentPane.add(t5);
 		t5.setColumns(10);
+		java.util.Date date = new java.util.Date();
+		t5.setText(date.toString());
+		t5.setEditable(false);
 		
 		t6 = new JTextField();
 		t6.setBounds(271, 359, 150, 20);
@@ -176,7 +177,7 @@ public class NewCustomer extends JFrame {
                                 String s8 =  t6.getText();
                                 
                                 String q1 = "insert into customer values('"+s1+"','"+s2+"','"+s3+"','"+s4+"','"+s5+"','"+s6+"','"+s7+"','"+s8+"')";
-                                String q2 = "update room set availability = 'Occupied' where room_number = "+s6;
+                                String q2 = "update room set availability = 'Occupied' where roomnumber = '"+s6+"'";
                                 c.s.executeUpdate(q1);
                                 c.s.executeUpdate(q2);
 	    			
@@ -185,8 +186,9 @@ public class NewCustomer extends JFrame {
                                 new Reception().setVisible(true);
                                 setVisible(false);
 	    		}catch(SQLException e1){
-	    			System.out.println(e1.getMessage());
-	    		}
+    e1.printStackTrace();
+    JOptionPane.showMessageDialog(null, e1.getMessage());
+}
 		    		catch(NumberFormatException s){
 		    			JOptionPane.showMessageDialog(null, "Please enter a valid Number");
 			}
